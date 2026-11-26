@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Auto Clipper — Long Video theke 9:16 Shorts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f7f3; --surface:#ffffff; --surface2:#eaf3ea; --line:#dce8dc;
+  --text:#12211a; --muted:#5b6f62; --green:#16a34a; --green-d:#15803d; --green-soft:#dcfce7;
+  --amber:#f59e0b; --red:#dc2626; --radius:18px; --shadow:0 10px 30px rgba(18,60,35,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1410; --surface:#14211a; --surface2:#1a2b21; --line:#24382c; --text:#e8f3ec; --muted:#9ab3a4; --green-soft:#173d26; --shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+button,[role="button"],select,input,textarea{font-family:inherit}
+button,select,input[type="range"]{min-height:44px}
+a{color:var(--green-d)}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 48px}
+/* Header */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:22px;flex:none}
+.brand h1{font-size:24px;line-height:1;margin:0;font-weight:900;letter-spacing:-.02em}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13px;font-weight:600}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:800;padding:8px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-d);border:1px solid var(--line)}
+@media(prefers-color-scheme:dark){.badge{color:#86efac}}
+/* Layout */
+.grid{display:grid;grid-template-columns:380px 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.card h2{font-size:16px;margin:0 0 4px;font-weight:800}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+/* Dropzone */
+.drop{border:2px dashed #9fc7a8;border-radius:16px;background:var(--surface2);padding:26px 16px;text-align:center;cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--green);background:var(--green-soft)}
+.drop .big{font-size:34px}
+.drop strong{display:block;font-size:16px;margin-top:6px}
+.drop span{color:var(--muted);font-size:13px}
+.fileinfo{display:none;margin-top:12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+.fileinfo b{word-break:break-all}
+/* Controls */
+.field{margin-bottom:14px}
+.field label{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}
+.field label output{font-family:"JetBrains Mono",monospace;color:var(--green-d);font-weight:700}
+input[type="range"]{width:100%;accent-color:var(--green);min-height:36px}
+select,textarea,input[type="text"]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--surface);color:var(--text);font-size:14px}
+textarea{resize:vertical;min-height:84px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:64px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;font-weight:800;cursor:pointer;color:var(--text)}
+.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.btn{width:100%;border:0;border-radius:14px;padding:14px 16px;font-weight:900;font-size:15px;cursor:pointer;background:var(--green);color:#fff}
+.btn:hover{background:var(--green-d)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--surface);color:var(--text);border:1.5px solid var(--line)}
+.btn.small{width:auto;padding:10px 14px;font-size:13px;border-radius:11px}
+.progress{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;display:none;margin-top:12px}
+.progress i{display:block;height:100%;width:0%;background:var(--green);transition:width .25s}
+.status{font-size:13px;color:var(--muted);margin-top:8px;min-height:20px;font-weight:600}
+/* Preview phone */
+.stage-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.phone{width:min(320px,86vw);aspect-ratio:9/16;background:#000;border-radius:26px;overflow:hidden;position:relative;border:6px solid #1c2b21;box-shadow:var(--shadow)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.phone .cap{position:absolute;left:12px;right:12px;bottom:52px;text-align:center;pointer-events:none}
+.phone .cap span{display:inline-block;font-weight:900;line-height:1.25;padding:4px 8px;border-radius:6px}
+.cap-bold span{color:#fff;text-shadow:0 2px 0 #000,0 0 14px rgba(0,0,0,.8);font-size:21px}
+.cap-yellow span{color:#fde047;text-shadow:0 2px 0 #000,0 0 14px rgba(0,0,0,.85);font-size:21px}
+.cap-box span{color:#fff;background:rgba(0,0,0,.72);font-size:18px}
+.cap-min span{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.9);font-size:16px;font-weight:700}
+.phone .timer{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);color:#fff;font-family:"JetBrains Mono",monospace;font-size:12px;padding:5px 9px;border-radius:99px}
+.transport{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.transport button{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;min-height:44px}
+/* Waveform */
+#wave{width:100%;height:92px;display:block;background:var(--surface2);border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);font-weight:700;margin-top:8px;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+/* Clips */
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.clip{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.clip.sel{border-color:var(--green);outline:2px solid var(--green-soft)}
+.clip canvas{width:100%;aspect-ratio:16/9;display:block;background:#0a0f0c}
+.clip .body{padding:12px}
+.clip h3{margin:0 0 2px;font-size:15px}
+.clip .meta{font-size:12px;color:var(--muted);font-weight:700;font-family:"JetBrains Mono",monospace}
+.score{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:9px 0}
+.score i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#84cc16)}
+.clip textarea{min-height:56px;font-size:13px;margin-bottom:9px}
+.clip .row{display:flex;gap:8px}
+.clip .row button{flex:1}
+/* How it works + deploy */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.step b{display:block;font-size:14px;margin-bottom:4px}
+.step p{margin:0;font-size:13px;color:var(--muted)}
+.num{width:28px;height:28px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;margin-bottom:8px}
+code{font-family:"JetBrains Mono",monospace;background:var(--surface2);padding:2px 7px;border-radius:6px;font-size:12.5px}
+.mt{margin-top:16px}.hidden{display:none!important}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);font-weight:600;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">✂️</div>
+      <div>
+        <h1>Auto Clipper</h1>
+        <p>Long video → peak moment → 9:16 Short, caption shoho</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge">✓ Install lage na</span>
+      <span class="badge">✓ Browser ei chole</span>
+      <span class="badge">✓ 100% Free</span>
+      <span class="badge">✓ Video server e jay na</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="steps">
+      <div class="step"><div class="num">1</div><b>Video dao</b><p>Long video ta drag kore chhere dao ba click kore select koro.</p></div>
+      <div class="step"><div class="num">2</div><b>Peak khonja hobe</b><p>Audio energy analyse kore shobcheye jomano moment gula auto khuje ber korbe.</p></div>
+      <div class="step"><div class="num">3</div><b>Auto caption</b><p>Whisper AI browser ei video r kotha shune caption banabe. Chaile pore prottek clip er caption edit o korte parba.</p></div>
+      <div class="step"><div class="num">4</div><b>Download koro</b><p>Prottek clip 9:16 (720×1280) WebM hishebe download hobe — TikTok / Reels / Shorts er jonno ready.</p></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: upload + settings -->
+    <div>
+      <div class="card">
+        <h2>1 · Video Upload</h2>
+        <p class="sub">MP4 / WebM shobcheye valo chole. Boro file (500 MB+) e browser er memory onujayi somoy beshi lagte pare — age choto video diye test koro.</p>
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="Video select koro">
+          <div class="big">🎬</div>
+          <strong>Video ekhane chhere dao</strong>
+          <span>ba click kore file select koro</span>
+        </div>
+        <input type="file" id="file" accept="video/*" class="hidden">
+        <div class="fileinfo" id="fileinfo"></div>
+
+        <div style="height:16px"></div>
+        <h2>2 · Settings</h2>
+        <p class="sub">Clip koto lomba hobe, koyta clip lagbe — thik kore nao.</p>
+
+        <div class="field">
+          <label>Clip er lomba <output id="oDur">30s</output></label>
+          <div class="seg" id="segDur">
+            <button data-v="15">15s</button>
+            <button data-v="30" class="on">30s</button>
+            <button data-v="45">45s</button>
+            <button data-v="60">60s</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Koyta clip banabo <output id="oCount">3 ta</output></label>
+          <input type="range" id="count" min="1" max="6" value="3" step="1">
+        </div>
+
+        <div class="field">
+          <label>Frame crop — kon dik ta thakbe</label>
+          <div class="seg" id="segCrop">
+            <button data-v="0">◀ Bame</button>
+            <button data-v="50" class="on">Majhe</button>
+            <button data-v="100">Dane ▶</button>
+          </div>
+          <input type="range" id="cropX" min="0" max="100" value="50" step="1" aria-label="Crop position">
+        </div>
+
+        <div class="field">
+          <label>Caption style</label>
+          <select id="capStyle">
+            <option value="cap-bold">Bold White — Shorts style</option>
+            <option value="cap-yellow">Yellow Highlight</option>
+            <option value="cap-box">Black Box</option>
+            <option value="cap-min">Minimal</option>
+            <option value="none">Caption nai</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Auto Caption — Whisper AI</label>
+          <button class="btn ghost" id="whisperBtn" type="button" disabled>🎙️ Whisper diye Auto Caption banao</button>
+          <div class="status" id="whisperStatus">Video select korle ei button on hobe. Prothom bar AI model (~40 MB) download hobe, tarpor video r kotha shune caption nije nijei bosbe.</div>
+        </div>
+
+        <div class="field">
+          <label>Transcript (nije likhte/paste korte chaile)</label>
+          <textarea id="transcript" placeholder="Whisper caption banale ekhane text chole ashbe. Chaile nijeo paste korte paro — caption gula shomoy onujayi vag hoye prottek clip e bosbe."></textarea>
+        </div>
+
+        <button class="btn" id="analyze" disabled>🔍 Peak Moment Khojo</button>
+        <div class="progress" id="progWrap"><i id="prog"></i></div>
+        <div class="status" id="status">Age ekta video select koro.</div>
+      </div>
+
+      <div class="card mt">
+        <h2>Vercel e live korte chaile</h2>
+        <p class="sub" style="margin-bottom:8px">Ei tool ta puropuri static — kono server, database ba install lage na. Tai:</p>
+        <p style="font-size:14px;margin:0">Ei page er code GitHub repo te rekhe Vercel e <b>Import Project</b> dilei live hoye jabe. Framework preset: <code>Other</code>, build command khali rakho. Ekta <code>index.html</code> file ei jothesto.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT: preview + waveform + clips -->
+    <div>
+      <div class="card">
+        <h2>Preview — 9:16</h2>
+        <p class="sub">Clip select korle ekhane vertical preview dekhabe, caption shoho.</p>
+        <div class="stage-wrap">
+          <div class="phone">
+            <video id="preview" playsinline controls preload="metadata"></video>
+            <div class="timer" id="timer">00:00 / 00:00</div>
+            <div class="cap cap-bold" id="capOverlay"><span id="capText"></span></div>
+          </div>
+          <div class="transport">
+            <button id="playBtn">▶ Play</button>
+            <button id="restartBtn">↺ Clip er shuru theke</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <h2>Audio Energy — Peak Map</h2>
+        <p class="sub">Jekhane sound shobcheye beshi jomano, oigulai peak. Chart e click korle oi jayga theke play hobe.</p>
+        <canvas id="wave" width="900" height="92"></canvas>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--green)"></i>Normal sound</span>
+          <span><i class="dot" style="background:var(--amber)"></i>Peak moment</span>
+          <span><i class="dot" style="background:var(--red)"></i>Select kora clip</span>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <h2>3 · Tomar Clips</h2>
+        <p class="sub">Score beshi mane moment ta toto jomano. Prottek clip er caption edit kore Export chaplei caption shoho video download hobe.</p>
+        <div id="clipsEmpty" class="empty">Ekhono kono clip bane nai. Video diye “Peak Moment Khojo” chap dao.</div>
+        <div class="clips" id="clips"></div>
+        <div class="status" id="exportStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:22px">Auto Clipper — video tomar browser er baire kothao jay na, shob kaj ei page ei hoy.</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var fileInput=$("file"),drop=$("drop"),preview=$("preview"),statusEl=$("status");
+var state={file:null,url:null,duration:0,energy:[],bucket:0.5,clips:[],selected:-1,cropX:50,clipDur:30,maxScore:1,exporting:false,wordChunks:null,transcriber:null};
+
+/* ---------- helpers ---------- */
+function fmt(s){s=Math.max(0,Math.floor(s));var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function setStatus(t){statusEl.textContent=t}
+function setProg(p){$("progWrap").style.display="block";$("prog").style.width=(p*100).toFixed(0)+"%"}
+function hideProg(){$("progWrap").style.display="none"}
+
+/* ---------- upload ---------- */
+function loadFile(f){
+  if(!f||!/video/i.test(f.type||"")&&!/\.mp4|\.webm|\.mov|\.mkv/i.test(f.name)){setStatus("Eta video file na. Ekta video file dao.");return}
+  if(state.url)URL.revokeObjectURL(state.url);
+  state.file=f;state.url=URL.createObjectURL(f);state.clips=[];state.selected=-1;state.energy=[];state.wordChunks=null;$("whisperBtn").disabled=false;$("whisperStatus").textContent="Ready. Button chaple Whisper video r kotha shune caption banabe.";
+  preview.src=state.url;
+  $("clips").innerHTML="";$("clipsEmpty").style.display="block";drawWave();
+  $("fileinfo").style.display="block";
+  $("fileinfo").innerHTML="<b>"+f.name+"</b><br>Size: "+(f.size/1048576).toFixed(1)+" MB";
+  setStatus("Video load hoyeche. Ekhon “Peak Moment Khojo” chap dao.");
+  $("analyze").disabled=false;
+}
+drop.addEventListener("click",function(){fileInput.click()});
+drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fileInput.click()}});
+fileInput.addEventListener("change",function(){if(fileInput.files[0])loadFile(fileInput.files[0])});
+["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)loadFile(f)});
+preview.addEventListener("loadedmetadata",function(){
+  state.duration=preview.duration||0;
+  $("fileinfo").innerHTML+="<br>Duration: "+fmt(state.duration)+" · "+preview.videoWidth+"×"+preview.videoHeight;
+});
+
+/* ---------- settings ---------- */
+function segWire(id,fn){var box=$(id);box.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;box.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");fn(+b.dataset.v)})}
+segWire("segDur",function(v){state.clipDur=v;$("oDur").textContent=v+"s"});
+segWire("segCrop",function(v){state.cropX=v;$("cropX").value=v;applyCrop()});
+$("count").addEventListener("input",function(){$("oCount").textContent=this.value+" ta"});
+$("cropX").addEventListener("input",function(){state.cropX=+this.value;applyCrop()});
+$("capStyle").addEventListener("change",function(){applyCapStyle()});
+function applyCrop(){preview.style.objectPosition=state.cropX+"% 50%"}
+function applyCapStyle(){var v=$("capStyle").value;$("capOverlay").className="cap "+(v==="none"?"cap-bold":v);$("capOverlay").style.display=v==="none"?"none":"block"}
+applyCrop();applyCapStyle();
+
+/* ---------- captions from transcript ---------- */
+function captionChunks(text){
+  var words=(text||"").replace(/\s+/g," ").trim().split(" ").filter(Boolean),out=[];
+  for(var i=0;i<words.length;i+=4)out.push(words.slice(i,i+4).join(" "));
+  return out;
+}
+function clipCaptions(clip){
+  if(clip.customCaps&&clip.customCaps.length)return clip.customCaps;
+  if(state.wordChunks&&state.wordChunks.length){
+    var out=[],cur=null;
+    state.wordChunks.forEach(function(w){
+      if(w.end<=clip.start||w.start>=clip.end)return;
+      if(!cur||cur.words>=4){cur={t:Math.max(0,w.start-clip.start),text:w.text,words:1};out.push(cur)}
+      else{cur.text+=" "+w.text;cur.words++}
+    });
+    if(out.length)return out;
+  }
+  var chunks=captionChunks($("transcript").value);
+  if(!chunks.length||!state.duration)return clip.customCaps||[];
+  var per=state.duration/chunks.length,out=[];
+  for(var i=0;i<chunks.length;i++){
+    var s=i*per,e=s+per;
+    if(e>clip.start&&s<clip.end)out.push({t:Math.max(0,s-clip.start),text:chunks[i]});
+  }
+  if(clip.customCaps&&clip.customCaps.length)return clip.customCaps;
+  return out;
+}
+function captionAt(caps,clipDur,t){
+  if(!caps.length)return "";
+  if(typeof caps[0].t==="number"&&caps.length>1){
+    var cur=caps[0];
+    for(var i=0;i<caps.length;i++){if(caps[i].t<=t)cur=caps[i];else break}
+    return cur.text||"";
+  }
+  var per=clipDur/caps.length;return caps[Math.min(caps.length-1,Math.max(0,Math.floor(t/per)))].text||"";
+}
+function currentCaption(){
+  if(state.selected<0)return "";
+  var clip=state.clips[state.selected];if(!clip)return "";
+  var t=preview.currentTime-clip.start;if(t<0||t>clip.end-clip.start)return "";
+  var caps=clipCaptions(clip);
+  if(caps.length)return captionAt(caps,clip.end-clip.start,t);
+  return clip.caption||"";
+}
+
+/* ---------- preview loop ---------- */
+preview.addEventListener("timeupdate",function(){
+  $("timer").textContent=fmt(preview.currentTime)+" / "+fmt(state.duration);
+  $("capText").textContent=currentCaption();
+  if(state.selected>=0){var c=state.clips[state.selected];if(c&&preview.currentTime>=c.end){preview.pause();preview.currentTime=c.start}}
+  drawPlayhead();
+});
+$("playBtn").addEventListener("click",function(){
+  if(state.selected>=0){var c=state.clips[state.selected];if(preview.currentTime<c.start||preview.currentTime>=c.end)preview.currentTime=c.start}
+  if(preview.paused){preview.play();this.textContent="⏸ Pause"}else{preview.pause();this.textContent="▶ Play"}
+});
+preview.addEventListener("play",function(){$("playBtn").textContent="⏸ Pause"});
+preview.addEventListener("pause",function(){$("playBtn").textContent="▶ Play"});
+$("restartBtn").addEventListener("click",function(){if(state.selected>=0)preview.currentTime=state.clips[state.selected].start;preview.play()});
+
+/* ---------- Whisper auto captions (browser-side AI) ---------- */
+$("whisperBtn").addEventListener("click",function(){
+  if(!state.file)return;
+  var btn=this,wst=$("whisperStatus");btn.disabled=true;btn.textContent="⏳ Whisper kaj korche…";
+  wst.textContent="Audio ber kora hocche…";
+  var reader=new FileReader();
+  reader.onload=function(){
+    var AC=window.AudioContext||window.webkitAudioContext;var actx=new AC();
+    actx.decodeAudioData(reader.result.slice(0),function(buf){
+      /* resample to 16kHz mono for Whisper */
+      var off=new OfflineAudioContext(1,Math.ceil(buf.duration*16000),16000);
+      var src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start(0);
+      off.startRendering().then(function(rbuf){
+        var audio=rbuf.getChannelData(0);
+        wst.textContent="AI model load hocche… prothom bar ~40 MB download hobe, internet on rakho.";
+        import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/+esm").then(function(T){
+          try{T.env.allowLocalModels=false;T.env.useBrowserCache=true}catch(e){}
+          var onProg=function(p){
+            if(p&&p.status==="progress"&&p.file&&/model/.test(p.file))wst.textContent="Model download hocche… "+Math.round(p.progress||0)+"%";
+            else if(p&&p.status==="ready")wst.textContent="Model ready, ekhon kotha shuna hocche…";
+          };
+          var pipeP=state.transcriber||T.pipeline("automatic-speech-recognition","Xenova/whisper-tiny.en",{progress_callback:onProg});
+          Promise.resolve(pipeP).then(function(transcriber){
+            state.transcriber=transcriber;
+            wst.textContent="Kotha shuna hocche… lomba video te koyek minute lagte pare. Tab khula rakho.";
+            return transcriber(audio,{return_timestamps:"word",chunk_length_s:30,stride_length_s:5});
+          }).then(function(out){
+            var chunks=(out&&out.chunks)||[];
+            var words=chunks.filter(function(c){return c.timestamp&&c.timestamp[0]!=null}).map(function(c){return {text:(c.text||"").trim(),start:c.timestamp[0],end:c.timestamp[1]!=null?c.timestamp[1]:c.timestamp[0]+0.4}}).filter(function(w){return w.text});
+            if(words.length){state.wordChunks=words;$("transcript").value=words.map(function(w){return w.text}).join(" ")}
+            else if(out&&out.text){$("transcript").value=out.text}
+            wst.textContent="✓ Auto caption hoye geche! "+words.length+" ta word er timing pawa geche. Ekhon Peak Moment khuje clip banao — caption nije nijei bosbe.";
+            btn.disabled=false;btn.textContent="🎙️ Abar Whisper Caption banao";
+            if(state.clips.length)renderClips();
+          }).catch(function(err){wst.textContent="Whisper chalate parlo na ("+(err&&err.message?err.message:"error")+"). Internet check kore abar try koro, ba transcript nije paste koro.";btn.disabled=false;btn.textContent="🎙️ Whisper diye Auto Caption banao"});
+        }).catch(function(){wst.textContent="AI library load hoy nai — internet check kore abar try koro. Totokkhone transcript nije paste koreo caption bosate parba.";btn.disabled=false;btn.textContent="🎙️ Whisper diye Auto Caption banao"});
+      });
+    },function(){wst.textContent="Video r audio porte parlo na. Onno format er video diye try koro.";btn.disabled=false;btn.textContent="🎙️ Whisper diye Auto Caption banao"});
+  };
+  reader.readAsArrayBuffer(state.file);
+});
+
+/* ---------- audio analysis: peak finding ---------- */
+$("analyze").addEventListener("click",function(){
+  if(!state.file)return;
+  var btn=this;btn.disabled=true;setProg(.05);setStatus("Audio analyse hocche… boro video te ektu somoy lagte pare.");
+  var reader=new FileReader();
+  reader.onload=function(){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    var ctx=new AC();
+    ctx.decodeAudioData(reader.result.slice(0),function(buf){
+      var ch=buf.getChannelData(0),sr=buf.sampleRate,bucketSec=state.bucket;
+      var per=Math.floor(sr*bucketSec),n=Math.ceil(ch.length/per),energy=[];
+      for(var i=0;i<n;i++){
+        var sum=0,cnt=0;
+        for(var j=i*per;j<Math.min(ch.length,(i+1)*per);j+=4){var v=ch[j];sum+=v*v;cnt++}
+        energy.push(Math.sqrt(sum/Math.max(1,cnt)));
+      }
+      /* smooth */
+      var sm=energy.map(function(_,i){var a=energy[Math.max(0,i-1)],b=energy[i],c=energy[Math.min(energy.length-1,i+1)];return (a+b*2+c)/4});
+      state.energy=sm;state.duration=buf.duration;
+      setProg(.6);setStatus("Peak moment khonja hocche…");
+      findPeaks(sm);
+      setProg(1);setTimeout(hideProg,500);
+      btn.disabled=false;
+    },function(){setStatus("Audio porte parlo na. Onno ekta video diye try koro.");hideProg();btn.disabled=false});
+  };
+  reader.readAsArrayBuffer(state.file);
+});
+
+function findPeaks(energy){
+  var dur=state.clipDur,win=Math.max(1,Math.round(dur/state.bucket)),count=+$("count").value;
+  var cands=[];
+  for(var i=0;i+win<=energy.length;i++){
+    var s=0,mx=0;for(var j=i;j<i+win;j++){s+=energy[j];if(energy[j]>mx)mx=energy[j]}
+    cands.push({i:i,score:s/win+mx*0.6});
+  }
+  cands.sort(function(a,b){return b.score-a.score});
+  var maxS=cands.length?cands[0].score:1;state.maxScore=maxS;
+  var picked=[];
+  for(var k=0;k<cands.length&&picked.length<count;k++){
+    var c=cands[k],ok=true;
+    for(var p=0;p<picked.length;p++){if(Math.abs(picked[p].i-c.i)<win){ok=false;break}}
+    if(ok)picked.push(c);
+  }
+  picked.sort(function(a,b){return a.i-b.i});
+  state.clips=picked.map(function(c,idx){
+    var start=c.i*state.bucket,end=Math.min(state.duration,start+dur);
+    return {start:start,end:end,score:Math.round(c.score/maxS*100),caption:"",customCaps:null};
+  });
+  state.selected=state.clips.length?0:-1;
+  setStatus(state.clips.length?state.clips.length+" ta peak clip pawa geche! Niche theke preview ar export koro.":"Kono clip pawa jay nai.");
+  renderClips();drawWave();
+  if(state.selected>=0)selectClip(0,false);
+}
+
+/* ---------- waveform ---------- */
+var wave=$("wave");
+function drawWave(){
+  var c=wave.getContext("2d"),W=wave.width,H=wave.height;c.clearRect(0,0,W,H);
+  if(!state.energy.length){c.fillStyle="#8aa392";c.font="600 14px sans-serif";c.fillText("Video dile ekhane audio wave dekhabe",18,H/2);return}
+  var mx=Math.max.apply(null,state.energy.concat([0.01])),step=W/state.energy.length;
+  var thresh=mx*0.72;
+  state.energy.forEach(function(v,i){
+    var h=Math.max(2,v/mx*(H-14));
+    var inClip=state.clips.some(function(cl){var t=i*state.bucket;return t>=cl.start&&t<cl.end});
+    var sel=state.selected>=0&&state.clips[state.selected]&&i*state.bucket>=state.clips[state.selected].start&&i*state.bucket<state.clips[state.selected].end;
+    c.fillStyle=sel?"#dc2626":(v>=thresh?"#f59e0b":"#16a34a");
+    if(inClip&&!sel)c.fillStyle="#f59e0b";
+    c.fillRect(i*step,(H-h)/2,Math.max(1,step-0.5),h);
+  });
+  drawPlayhead();
+}
+function drawPlayhead(){
+  if(!state.duration||!state.energy.length)return;
+  drawWaveBaseOnly();
+}
+var _lastPH=-1;
+function drawWaveBaseOnly(){
+  /* lightweight: redraw base then playhead (throttled) */
+  var now=preview.currentTime;if(Math.abs(now-_lastPH)<0.4)return;_lastPH=now;
+  drawWave();
+  var c=wave.getContext("2d"),x=now/state.duration*wave.width;
+  c.fillStyle="#111";c.fillRect(x,0,2,wave.height);
+}
+wave.addEventListener("click",function(e){
+  if(!state.duration)return;
+  var r=wave.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+  preview.currentTime=x*state.duration;preview.play();
+});
+
+/* ---------- clips UI ---------- */
+function thumbFor(clip,canvas){
+  var v=document.createElement("video");v.muted=true;v.playsInline=true;v.src=state.url;
+  v.addEventListener("loadeddata",function(){v.currentTime=Math.min(clip.start+1,Math.max(0,clip.end-0.2))});
+  v.addEventListener("seeked",function(){
+    var ctx=canvas.getContext("2d");canvas.width=320;canvas.height=180;
+    var vw=v.videoWidth,vh=v.videoHeight,s=Math.max(320/vw,180/vh),w=vw*s,h=vh*s;
+    var dx=(320-w)*(state.cropX/100),dy=(180-h)/2;
+    ctx.drawImage(v,dx,dy,w,h);v.removeAttribute("src");v.load();
+  });
+}
+function renderClips(){
+  var box=$("clips");box.innerHTML="";
+  $("clipsEmpty").style.display=state.clips.length?"none":"block";
+  state.clips.forEach(function(clip,i){
+    var el=document.createElement("div");el.className="clip"+(i===state.selected?" sel":"");
+    el.innerHTML='<canvas width="320" height="180"></canvas><div class="body">'
+      +'<h3>Clip '+(i+1)+' · Score '+clip.score+'</h3>'
+      +'<div class="meta">'+fmt(clip.start)+' → '+fmt(clip.end)+' · '+(clip.end-clip.start).toFixed(0)+'s · 9:16</div>'
+      +'<div class="score"><i style="width:'+clip.score+'%"></i></div>'
+      +'<textarea placeholder="Ei clip er caption likho (ek line e ekta caption, por por dekhabe)" aria-label="Clip caption"></textarea>'
+      +'<div class="row"><button class="btn small ghost pv" type="button">▶ Preview</button>'
+      +'<button class="btn small ex" type="button">⬇ Export</button></div></div>';
+    var ta=el.querySelector("textarea");
+    var auto=clipCaptions(clip).map(function(c){return c.text}).join("\n");
+    ta.value=clip.caption||auto;
+    ta.addEventListener("input",function(){
+      clip.caption=ta.value;
+      clip.customCaps=ta.value.split("\n").filter(function(x){return x.trim()}).map(function(x){return {text:x}});
+    });
+    el.querySelector(".pv").addEventListener("click",function(){selectClip(i,true)});
+    el.querySelector(".ex").addEventListener("click",function(){exportClip(i,el.querySelector(".ex"))});
+    box.appendChild(el);
+    thumbFor(clip,el.querySelector("canvas"));
+  });
+}
+function selectClip(i,play){
+  state.selected=i;
+  document.querySelectorAll(".clip").forEach(function(el,j){el.classList.toggle("sel",j===i)});
+  var c=state.clips[i];if(!c)return;
+  preview.currentTime=c.start;drawWave();
+  if(play)preview.play();
+}
+
+/* ---------- export: canvas + MediaRecorder (9:16, caption burned in) ---------- */
+function exportClip(i,btn){
+  if(state.exporting)return;
+  var clip=state.clips[i];if(!clip)return;
+  state.exporting=true;var old=btn.textContent;btn.textContent="⏳ Export hocche…";btn.disabled=true;
+  $("exportStatus").textContent="Clip "+(i+1)+" export hocche — tab ta khula rakho, video ta play hoye record hobe.";
+  var W=720,H=1280,canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
+  var ctx=canvas.getContext("2d");
+  var v=document.createElement("video");v.src=state.url;v.playsInline=true;v.crossOrigin="anonymous";
+  var stream=canvas.captureStream(30);
+  var audioTracks=[];
+  try{var vs=v.captureStream?v.captureStream():null;if(vs)audioTracks=vs.getAudioTracks()}catch(e){}
+  /* audio via captureStream only works after play in some browsers; fallback: no audio track warning */
+  var recMime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?"video/webm;codecs=vp9,opus":"video/webm";
+  var chunks=[],rec;
+  function startRec(){
+    try{
+      var vs2=v.captureStream?v.captureStream():null;
+      if(vs2)vs2.getAudioTracks().forEach(function(t){stream.addTrack(t)});
+    }catch(e){}
+    rec=new MediaRecorder(stream,{mimeType:recMime,videoBitsPerSecond:6000000});
+    rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+    rec.onstop=function(){
+      var blob=new Blob(chunks,{type:"video/webm"});
+      var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+      a.download="auto-clipper-clip-"+(i+1)+"-"+fmt(clip.start).replace(":","m")+"s.webm";a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+      $("exportStatus").textContent="Clip "+(i+1)+" download hoye geche ✓ (9:16 WebM, caption shoho)";
+      btn.textContent=old;btn.disabled=false;state.exporting=false;v.pause();
+    };
+    rec.start(250);
+    v.play();
+    (function loop(){
+      if(v.paused||v.ended||v.currentTime>=clip.end){if(rec.state!=="inactive")rec.stop();return}
+      /* draw cropped frame */
+      var vw=v.videoWidth,vh=v.videoHeight;
+      if(vw){
+        var targetRatio=W/H,srcRatio=vw/vh,sw,sh,sx,sy;
+        if(srcRatio>targetRatio){sh=vh;sw=vh*targetRatio;sx=(vw-sw)*(state.cropX/100);sy=0}
+        else{sw=vw;sh=vw/targetRatio;sx=0;sy=(vh-sh)/2}
+        ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+        ctx.drawImage(v,sx,sy,sw,sh,0,0,W,H);
+        /* caption */
+        var style=$("capStyle").value;
+        if(style!=="none"){
+          var caps=clipCaptions(clip),txt="";
+          var t=v.currentTime-clip.start;
+          if(caps.length)txt=captionAt(caps,clip.end-clip.start,t);
+          if(txt){
+            ctx.font="900 44px 'Plus Jakarta Sans',sans-serif";ctx.textAlign="center";
+            var words=txt.split(" "),lines=[],line="";
+            words.forEach(function(w){if(ctx.measureText(line+" "+w).width>W-90){lines.push(line);line=w}else line=line?line+" "+w:w});
+            if(line)lines.push(line);
+            lines.forEach(function(ln,li){
+              var y=H-190+li*54;
+              if(style==="cap-box"){var wdt=ctx.measureText(ln).width+28;ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect((W-wdt)/2,y-42,wdt,56)}
+              ctx.lineWidth=10;ctx.strokeStyle="#000";ctx.lineJoin="round";
+              if(style!=="cap-box")ctx.strokeText(ln,W/2,y);
+              ctx.fillStyle=style==="cap-yellow"?"#fde047":"#fff";
+              ctx.fillText(ln,W/2,y);
+            });
+          }
+        }
+        /* progress bar */
+        ctx.fillStyle="rgba(255,255,255,.35)";ctx.fillRect(0,H-8,W,8);
+        ctx.fillStyle="#16a34a";ctx.fillRect(0,H-8,W*((v.currentTime-clip.start)/(clip.end-clip.start)),8);
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+  v.addEventListener("loadedmetadata",function(){v.currentTime=clip.start});
+  v.addEventListener("seeked",function(){if(!rec)startRec()});
+}
+drawWave();
+})();
+</script>
+</body>
+</html>
